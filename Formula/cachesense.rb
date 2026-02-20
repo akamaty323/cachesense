@@ -5,7 +5,7 @@ class Cachesense < Formula
   desc "Transparent macOS Cache Cleaner"
   homepage "https://github.com/akamaty323/cachesense"
   url "https://github.com/akamaty323/cachesense/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "PLACEHOLDER_SHA256"
+  sha256 "02dcb388e7625fd96ccaced783d2f60827204f30015960295ed4079f025ab98c"
   license "MIT"
   head "https://github.com/akamaty323/cachesense.git", branch: "main"
 

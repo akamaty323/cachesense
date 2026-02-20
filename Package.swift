@@ -6,10 +6,11 @@ import PackageDescription
 let package = Package(
     name: "CacheSense",
     platforms: [
-        .macOS(.v13)
+        .macOS(.v14)  // macOS 14+ for @Observable
     ],
     products: [
         .executable(name: "cachesense", targets: ["CacheSense"]),
+        .executable(name: "CacheSenseApp", targets: ["CacheSenseApp"]),
         .library(name: "CacheSenseCore", targets: ["CacheSenseCore"])
     ],
     dependencies: [
@@ -23,6 +24,11 @@ let package = Package(
                 "CacheSenseCore",
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
             ]
+        ),
+        // MenuBar App
+        .executableTarget(
+            name: "CacheSenseApp",
+            dependencies: ["CacheSenseCore"]
         ),
         // Core library
         .target(

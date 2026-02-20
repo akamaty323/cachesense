@@ -24,7 +24,7 @@ public enum SafetyLevel: String, Codable, CaseIterable {
 }
 
 /// Category of cache
-public enum CacheCategory: String, Codable {
+public enum CacheCategory: String, Codable, CaseIterable {
     case developer
     case browser
     case application
