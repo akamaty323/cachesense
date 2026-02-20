@@ -1,5 +1,8 @@
 # CacheSense
 
+[![CI](https://github.com/akamaty323/cachesense/actions/workflows/ci.yml/badge.svg)](https://github.com/akamaty323/cachesense/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 **Transparent macOS Cache Cleaner**
 
 A lightweight, open-source utility to reclaim disk space by cleaning development and application caches on macOS.
@@ -15,37 +18,44 @@ A lightweight, open-source utility to reclaim disk space by cleaning development
 ## Quick Start
 
 ```bash
-# Clone or download
-git clone https://github.com/yourname/cachesense.git
+# One-line install
+curl -fsSL https://raw.githubusercontent.com/akamaty323/cachesense/main/install.sh | bash
+
+# Or clone and run
+git clone https://github.com/akamaty323/cachesense.git
 cd cachesense
-
-# Make executable
-chmod +x scripts/cachesense.sh
-
-# Scan your caches
 ./scripts/cachesense.sh scan
-
-# Preview safe cleanup (dry run)
-./scripts/cachesense.sh clean --safe --dry
-
-# Actually clean
-./scripts/cachesense.sh clean --safe
 ```
 
 ## Installation
 
-### Homebrew (coming soon)
+### One-Line Install (Recommended)
 
 ```bash
+curl -fsSL https://raw.githubusercontent.com/akamaty323/cachesense/main/install.sh | bash
+```
+
+### Homebrew
+
+```bash
+brew tap akamaty323/cachesense
 brew install cachesense
+```
+
+### Swift CLI (from source)
+
+```bash
+git clone https://github.com/akamaty323/cachesense.git
+cd cachesense
+swift build -c release
+cp .build/release/cachesense /usr/local/bin/
 ```
 
 ### Manual
 
 ```bash
-# Download to /usr/local/bin
-curl -o /usr/local/bin/cachesense \
-  https://raw.githubusercontent.com/yourname/cachesense/main/scripts/cachesense.sh
+curl -fsSL https://raw.githubusercontent.com/akamaty323/cachesense/main/scripts/cachesense.sh \
+  -o /usr/local/bin/cachesense
 chmod +x /usr/local/bin/cachesense
 ```
 
@@ -127,7 +137,7 @@ cachesense clean --safe --dev
 ## Roadmap
 
 - [x] Phase 1: Shell Script MVP
-- [ ] Phase 2: Swift CLI (faster scanning, better safety)
+- [x] Phase 2: Swift CLI (faster scanning, better safety)
 - [ ] Phase 3: SwiftUI MenuBar App
 
 ## Contributing

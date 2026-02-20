@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Swift
+        uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: "5.9"
+
+      - name: Build Release
+        run: swift build -c release
+
+      - name: Create archive
+        run: |
+          mkdir -p dist
+          cp .build/release/cachesense dist/
+          cp scripts/cachesense.sh dist/
+          cp README.md dist/
+          cp LICENSE dist/
+          cd dist && tar -czvf cachesense-${{ github.ref_name }}-macos.tar.gz *
+
+      - name: Upload Release Assets
+        uses: softprops/action-gh-release@v1
+        with:
+          files: dist/cachesense-${{ github.ref_name }}-macos.tar.gz
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
