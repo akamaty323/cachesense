@@ -1,0 +1,35 @@
+# Swift
+.build/
+.swiftpm/
+*.xcodeproj
+xcuserdata/
+DerivedData/
+.DS_Store
+
+# Package
+Package.resolved
+
+# Build artifacts
+*.o
+*.a
+*.dylib
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# Distribution
+dist/
+*.dmg
+*.zip
+*.tar.gz
+
+# Environment
+.env
+.env.local
+
+# Test coverage
+.coverage/
+coverage/
